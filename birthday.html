@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日贺卡</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebf0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            max-width: 400px;
+            transform: scale(0.9);
+            transition: transform 0.5s ease;
+        }
+        .card:hover {
+            transform: scale(1);
+        }
+        h1 {
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .button {
+            background-color: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #ff4785;
+        }
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background-color: #ff6b9d;
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>生日快乐！</h1>
+        <div class="message">
+            <p>愿你的每一天都充满快乐和幸福！</p>
+            <p>祝你心想事成，万事如意！</p>
+        </div>
+        <button class="button" onclick="showConfetti()">点击庆祝</button>
+    </div>
+
+    <!-- 添加一些漂浮的气球装饰 -->
+    <div class="balloon" style="left: 10%; top: 20%;"></div>
+    <div class="balloon" style="left: 80%; top: 30%; animation-delay: 1s;"></div>
+    <div class="balloon" style="left: 30%; top: 50%; animation-delay: 2s;"></div>
+
+    <script>
+        function showConfetti() {
+            // 创建彩带效果（简单版，实际可用confetti.js库）
+            const colors = ['#ff6b9d', '#ffcc00', '#66ccff', '#99ff99'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                // 定义彩带下落动画
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(${window.innerHeight + 10}px) rotate(${Math.random() * 360}deg);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            // 显示祝福语
+            alert('🎉 祝你生日快乐！🎉');
+        }
+    </script>
+</body>
+</html>
+
